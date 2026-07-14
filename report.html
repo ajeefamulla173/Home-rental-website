@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Work Report - Ajeefa Mulla</title>
+    <style>
+        /* A4 Page Setup */
+        @page {
+            size: A4 portrait;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .report-container {
+            width: 100%;
+            max-width: 170mm; /* Adjusted for A4 margins */
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            table-layout: fixed; /* Ensures content wraps correctly */
+        }
+
+        th, td {
+            border: 1px solid #b2bec3;
+            padding: 12px;
+            text-align: left;
+            word-wrap: break-word;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f2f6;
+            color: #2d3436;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Column Widths */
+        .col-week { width: 15%; }
+        .col-work { width: 55%; }
+        .col-tools { width: 30%; }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #636e72;
+            text-align: right;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body { background: none; }
+            .report-container { width: 100%; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-container">
+    <h2>Weekly Work Report - Frontend Development Internship</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="col-week">Week</th>
+                <th class="col-work">Work Done</th>
+                <th class="col-tools">Tools / Technologies Used</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Week 1</strong></td>
+                <td>Attended orientation and understood workflow. Discussed project objectives and UI requirements. Learned web design basics and set up development environment.</td>
+                <td>VS Code, Browser, Git</td>
+            </tr>
+            <tr>
+                <td><strong>Week 2</strong></td>
+                <td>Designed frontend using HTML and CSS. Created responsive layouts. Applied JavaScript basics, DOM manipulation, and form validation.</td>
+                <td>HTML, CSS, JavaScript, Bootstrap</td>
+            </tr>
+            <tr>
+                <td><strong>Week 3</strong></td>
+                <td>Developed UI components using React. Learned props, state, and reusable components. Explored backend basics using Node.js and Express.</td>
+                <td>React.js, JS (ES6), Node.js, Express</td>
+            </tr>
+            <tr>
+                <td><strong>Week 4</strong></td>
+                <td>Integrated APIs and explored database connection. Performed testing using Postman and developer tools. Improved UI and prepared documentation.</td>
+                <td>MongoDB/MySQL, Postman, GitHub, DevTools</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>Intern: Ajeefa Mulla | Department: AI & ML</p>
+    </div>
+</div>
+
+</body>
+</html>

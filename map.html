@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeRental - Luxury Rentals with Map</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 30px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🏠 HomeRental</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="listings.html">Listings</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="text-center py-5 bg-light">
+    <div class="container">
+      <h1>Available Homes by Location</h1>
+      <p>Use filters to find your dream rental</p>
+
+      <!-- Filters -->
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-4">
+          <select class="form-select" id="filterType">
+            <option value="all">All Types</option>
+            <option value="1BHK">1BHK</option>
+            <option value="2BHK">2BHK</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2025 HomeRental. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    const homes = [
+      { location: "Tilakwadi", type: "2BHK", lat: 15.8506, lng: 74.5000 },
+      { location: "Tilakwadi", type: "1BHK", lat: 15.8506, lng: 74.5000 },
+      { location: "Shahapur", type: "Villa", lat: 15.8550, lng: 74.5050 },
+      { location: "Belgaum", type: "Apartment", lat: 15.8490, lng: 74.4970 },
+      { location: "Belgaum", type: "2BHK", lat: 15.8490, lng: 74.4970 },
+    ];
+
+    const map = L.map('map').setView([15.85, 74.5], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    function renderMarkers(filter) {
+      map.eachLayer((layer) => {
+        if (layer instanceof L.Marker) map.removeLayer(layer);
+      });
+
+      const grouped = {};
+      homes.forEach(home => {
+        if (filter !== 'all' && home.type !== filter) return;
+        const key = `${home.lat},${home.lng}`;
+        grouped[key] = grouped[key] || { count: 0, lat: home.lat, lng: home.lng };
+        grouped[key].count++;
+      });
+
+      Object.values(grouped).forEach(loc => {
+        L.marker([loc.lat, loc.lng])
+          .addTo(map)
+          .bindPopup(`${loc.count} home(s) available here.`);
+      });
+    }
+
+    document.getElementById("filterType").addEventListener("change", (e) => {
+      renderMarkers(e.target.value);
+    });
+
+    renderMarkers("all");
+  </script>
+</body>
+</html>
